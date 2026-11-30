@@ -1,6 +1,6 @@
 ---
 title: Provider Types
-description: Compare and configure Blockfrost, Kupmios, Maestro, and Koios providers
+description: Compare and configure Blockfrost, Kupmios, and Koios providers
 ---
 
 # Provider Types
@@ -165,66 +165,6 @@ Organizations requiring full control over infrastructure, data sovereignty, and 
 
 ---
 
-## Maestro
-
-Hosted API service with advanced features and analytics capabilities.
-
-### Configuration
-
-```typescript twoslash
-import { mainnet, Client } from "@evolution-sdk/evolution"
-
-const client = Client.make(mainnet)
-  .withMaestro({
-    baseUrl: "https://mainnet.gomaestro-api.org/v1",
-    apiKey: process.env.MAESTRO_API_KEY!
-  })
-```
-
-### Network Endpoints
-
-```typescript
-// Mainnet
-baseUrl: "https://mainnet.gomaestro-api.org/v1"
-
-// Preprod testnet
-baseUrl: "https://preprod.gomaestro-api.org/v1"
-
-// Preview testnet
-baseUrl: "https://preview.gomaestro-api.org/v1"
-```
-
-### Getting API Key
-
-1. Sign up at [gomaestro.org](https://gomaestro.org)
-2. Create API key
-3. Store in environment variable
-
-```bash
-# .env
-MAESTRO_API_KEY="your-api-key-here"
-```
-
-### Best For
-
-Applications requiring advanced blockchain analytics, extended historical data, or specialized indexing features.
-
-**Advantages:**
-
-- Advanced analytics
-- Extended historical data
-- Specialized indexing
-- WebSocket support
-- Enterprise features
-
-**Considerations:**
-
-- Pricing tiers
-- API rate limits
-- Third-party dependency
-
----
-
 ## Koios
 
 Community-driven distributed API infrastructure.
@@ -278,17 +218,17 @@ Applications prioritizing decentralization, community infrastructure, or wanting
 
 ## Provider Comparison Matrix
 
-| Feature               | Blockfrost       | Kupmios              | Maestro    | Koios            |
-| --------------------- | ---------------- | -------------------- | ---------- | ---------------- |
-| **Setup Complexity**  | Low              | High                 | Low        | Low              |
-| **Infrastructure**    | Hosted           | Self-hosted          | Hosted     | Community-hosted |
-| **API Key Required**  | Yes              | No                   | Yes        | No               |
-| **Rate Limits**       | Yes              | No                   | Yes        | Varies           |
-| **Cost**              | Free tier + paid | Infrastructure costs | Paid tiers | Free             |
-| **Data Sovereignty**  | No               | Yes                  | No         | No               |
-| **Decentralization**  | Low              | High                 | Low        | Medium           |
-| **Advanced Features** | Standard         | Full control         | Extended   | Standard         |
-| **Uptime SLA**        | Commercial       | Self-managed         | Commercial | Best effort      |
+| Feature               | Blockfrost       | Kupmios              | Koios            |
+| --------------------- | ---------------- | -------------------- | ---------------- |
+| **Setup Complexity**  | Low              | High                 | Low              |
+| **Infrastructure**    | Hosted           | Self-hosted          | Community-hosted |
+| **API Key Required**  | Yes              | No                   | No               |
+| **Rate Limits**       | Yes              | No                   | Varies           |
+| **Cost**              | Free tier + paid | Infrastructure costs | Free             |
+| **Data Sovereignty**  | No               | Yes                  | No               |
+| **Decentralization**  | Low              | High                 | Medium           |
+| **Advanced Features** | Standard         | Full control         | Standard         |
+| **Uptime SLA**        | Commercial       | Self-managed         | Best effort      |
 
 ## Switching Providers
 
@@ -331,9 +271,8 @@ const client =
         kupoUrl: process.env.KUPO_URL!
       })
     : environment === "staging"
-      ? Client.make(preprod).withMaestro({
-          baseUrl: "https://preprod.gomaestro-api.org/v1",
-          apiKey: process.env.MAESTRO_STAGING_API_KEY!
+      ? Client.make(preprod).withKoios({
+          baseUrl: "https://preprod.koios.rest/api/v1"
         })
       : Client.make(preprod).withBlockfrost({
           baseUrl: "https://cardano-preprod.blockfrost.io/api/v0",

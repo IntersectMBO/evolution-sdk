@@ -234,7 +234,6 @@ graph TD
 |----------|-----------------|------------------|------------|------------|------------------|
 | **Blockfrost** | Mainnet, Preprod, Preview | ✅ | Cursor-based | Freemium | High SLA on paid tiers |
 | **Kupmios** | Mainnet, Preprod, Preview | ❌ (self-hosted) | Offset-based | Free | Variable, depends on host |
-| **Maestro** | Mainnet, Preprod | ✅ | Cursor-based | Subscription | Enterprise-grade |
 | **Koios** | Mainnet, Preprod, Preview | Optional | Offset-based | Donation-based | Community-maintained |
 
 ### A.6. Interface Definitions

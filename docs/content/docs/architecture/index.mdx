@@ -44,7 +44,6 @@ graph LR
     
     B --> B1[Blockfrost]
     B --> B2[Kupmios]
-    B --> B3[Maestro]
     B --> B4[Koios]
     
     C --> C1[Seed Wallet]
@@ -80,7 +79,7 @@ See [Deferred Execution](/docs/architecture/deferred-execution) for execution mo
 
 The SDK separates three responsibilities that transaction systems often conflate:
 
-**Provider layer** handles blockchain access—querying UTxOs, fetching protocol parameters, evaluating scripts, and submitting transactions. It abstracts the underlying service (Blockfrost, Kupmios, Maestro, Koios) behind a common interface.
+**Provider layer** handles blockchain access—querying UTxOs, fetching protocol parameters, evaluating scripts, and submitting transactions. It abstracts the underlying service (Blockfrost, Kupmios, Koios) behind a common interface.
 
 **Wallet layer** manages keys and signing. Whether using a seed phrase (HD wallet), single private key, hardware wallet, or browser extension (CIP-30), the wallet interface remains consistent. Read-only wallets provide addresses without signing capability.
 
@@ -108,14 +107,14 @@ The architecture maintains strict boundaries between layers. The client never di
 stateDiagram-v2
     [*] --> ClientAssembly
 
-  ClientAssembly --> ReadClient: withBlockfrost / withKoios / withKupmios / withMaestro
+  ClientAssembly --> ReadClient: withBlockfrost / withKoios / withKupmios
   ClientAssembly --> AddressClient: withAddress()
   ClientAssembly --> OfflineSignerClient: withSeed / withPrivateKey / withCip30
 
   ReadClient --> ReadOnlyClient: withAddress()
   ReadClient --> SigningClient: withSeed / withPrivateKey / withCip30
-  AddressClient --> ReadOnlyClient: withBlockfrost / withKoios / withKupmios / withMaestro
-  OfflineSignerClient --> SigningClient: withBlockfrost / withKoios / withKupmios / withMaestro
+  AddressClient --> ReadOnlyClient: withBlockfrost / withKoios / withKupmios
+  OfflineSignerClient --> SigningClient: withBlockfrost / withKoios / withKupmios
 
   ReadOnlyClient --> [*]
   SigningClient --> [*]
@@ -188,7 +187,7 @@ Architectural patterns provide consistency:
     Plutus validator execution and ExUnits calculation
   </Card>
   <Card title="Provider Layer" href="/docs/architecture/provider-layer">
-    Blockchain access abstraction across Blockfrost, Kupmios, Maestro, Koios
+    Blockchain access abstraction across Blockfrost, Kupmios, Koios
   </Card>
   <Card title="Wallet Layer" href="/docs/architecture/wallet-layer">
     Capability-based type system for read-only vs signing wallets
