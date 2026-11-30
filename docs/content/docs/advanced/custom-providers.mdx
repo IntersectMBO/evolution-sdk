@@ -11,7 +11,7 @@ The SDK currently provides four built-in providers. Custom provider implementati
 
 ## Provider Interface
 
-All providers implement the `ProviderEffect` interface internally. This is what each built-in provider (Blockfrost, Kupmios, Maestro, Koios) satisfies:
+All providers implement the `ProviderEffect` interface internally. This is what each built-in provider (Blockfrost, Kupmios, Koios) satisfies:
 
 ```typescript
 interface ProviderEffect {
@@ -35,7 +35,6 @@ Understanding this interface is useful for knowing what data each provider must 
 | Provider        | Connection       | Best For                          |
 | --------------- | ---------------- | --------------------------------- |
 | **Blockfrost**  | REST API         | Production apps, simple setup     |
-| **Maestro**     | REST API         | Advanced queries, data analytics  |
 | **Koios**       | REST API         | Open source, community maintained |
 | **Kupo/Ogmios** | WebSocket + REST | Self-hosted, devnet, full control |
 

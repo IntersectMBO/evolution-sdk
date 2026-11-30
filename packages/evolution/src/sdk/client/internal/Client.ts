@@ -32,7 +32,6 @@ const createAddressClient = (chain: Chain, wallet: Wallet.ReadOnlyWallet): Addre
   withBlockfrost: (config) => createReadOnlyClient(chain, Providers.blockfrost(config), wallet),
   withKoios: (config) => createReadOnlyClient(chain, Providers.koios(config), wallet),
   withKupmios: (config) => createReadOnlyClient(chain, Providers.kupmios(config), wallet),
-  withMaestro: (config) => createReadOnlyClient(chain, Providers.maestro(config), wallet),
   effect: wallet.effect satisfies AddressClientEffect
 })
 
@@ -57,7 +56,6 @@ const createOfflineSignerClient = (chain: Chain, wallet: Signing.ResolvedSignerW
     withBlockfrost: (config) => createSigningClient(chain, Providers.blockfrost(config), wallet),
     withKoios: (config) => createSigningClient(chain, Providers.koios(config), wallet),
     withKupmios: (config) => createSigningClient(chain, Providers.kupmios(config), wallet),
-    withMaestro: (config) => createSigningClient(chain, Providers.maestro(config), wallet),
     effect: effectInterface
   }
 }
@@ -154,7 +152,6 @@ export const client = (chain: Chain = mainnet): ClientAssembly => ({
   withBlockfrost: (config) => createReadClient(chain, Providers.blockfrost(config)),
   withKoios: (config) => createReadClient(chain, Providers.koios(config)),
   withKupmios: (config) => createReadClient(chain, Providers.kupmios(config)),
-  withMaestro: (config) => createReadClient(chain, Providers.maestro(config)),
   withAddress: (address, rewardAddress) => createAddressClient(chain, Wallets.readOnlyWallet(address, rewardAddress)(chain)),
   withSeed: (config) => createOfflineSignerClient(chain, Wallets.seedWallet(config)(chain)),
   withPrivateKey: (config) => createOfflineSignerClient(chain, Wallets.privateKeyWallet(config)(chain)),

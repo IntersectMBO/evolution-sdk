@@ -1,8 +1,8 @@
 /**
- * Provider integration tests — all 4 providers in one place.
+ * Provider integration tests — all 3 providers in one place.
  *
  * Koios: opt-in via `KOIOS_ENABLED` env var (public endpoint, no key needed).
- * Blockfrost / Maestro: auto-skipped unless the API key env var is set.
+ * Blockfrost: auto-skipped unless the API key env var is set.
  * Kupmios: auto-skipped unless both KUPO + OGMIOS URLs are set.
  *
  * Add keys to `.env.test.local` at the workspace root (gitignored).
@@ -13,7 +13,6 @@ import { describe, expect, it } from "vitest"
 import { BlockfrostProvider } from "../../src/sdk/provider/Blockfrost.js"
 import { Koios } from "../../src/sdk/provider/Koios.js"
 import { KupmiosProvider } from "../../src/sdk/provider/Kupmios.js"
-import { MaestroProvider } from "../../src/sdk/provider/Maestro.js"
 import { registerConformanceTests } from "./conformance.js"
 import { previewTxHash } from "./fixtures/constants.js"
 
@@ -33,8 +32,6 @@ const KOIOS_URL = process.env.KOIOS_PREPROD_URL ?? "https://preprod.koios.rest/a
 const KOIOS_PREVIEW_URL = process.env.KOIOS_PREVIEW_URL ?? "https://preview.koios.rest/api/v1"
 const BLOCKFROST_URL = process.env.BLOCKFROST_PREPROD_URL ?? "https://cardano-preprod.blockfrost.io/api/v0"
 const BLOCKFROST_KEY = process.env.BLOCKFROST_PREPROD_KEY
-const MAESTRO_URL = process.env.MAESTRO_PREPROD_URL ?? "https://preprod.gomaestro-api.org/v1"
-const MAESTRO_KEY = process.env.MAESTRO_PREPROD_KEY
 const KUPO_URL = process.env.KUPMIOS_KUPO_URL
 const OGMIOS_URL = process.env.KUPMIOS_OGMIOS_URL
 const KUPMIOS_KUPO_KEY = process.env.KUPMIOS_KUPO_KEY
@@ -64,11 +61,6 @@ describe.skipIf(!process.env.KOIOS_PREVIEW_ENABLED)("Koios (preview)", () => {
 // ── Blockfrost ────────────────────────────────────────────────────────────────
 describe.skipIf(!isConfigured(BLOCKFROST_KEY, "preprodXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"))("Blockfrost", () => {
   registerConformanceTests(() => new BlockfrostProvider(BLOCKFROST_URL, BLOCKFROST_KEY), { supportsCredentialQueries: true })
-})
-
-// ── Maestro ───────────────────────────────────────────────────────────────────
-describe.skipIf(!isConfigured(MAESTRO_KEY, "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"))("Maestro", () => {
-  registerConformanceTests(() => new MaestroProvider(MAESTRO_URL, MAESTRO_KEY!))
 })
 
 // ── Kupmios (self-hosted or Demeter) ──────────────────────────────────────────

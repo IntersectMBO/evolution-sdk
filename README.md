@@ -276,7 +276,6 @@ Join our thriving community of Cardano developers:
   - [x] Multi-asset transaction support
   - [x] Script witness attachment
 - [x] **Provider Integrations**
-  - [x] `Maestro` - Maestro API provider
   - [x] `Blockfrost` - Blockfrost API provider
   - [x] `Koios` - Koios API provider
   - [x] `KupoOgmios` - Kupo/Ogmios provider
@@ -333,7 +332,7 @@ Join our thriving community of Cardano developers:
   - [x] Schema types from Plutus blueprint types (codegen)
 
 ### Current Focus
-The core SDK covers transaction building, smart contracts (Plutus V1/V2/V3), providers (Blockfrost, Maestro, Koios, Kupo/Ogmios), CIP-30 wallet integration, Conway governance, and staking. Current priorities include additional coin selection algorithms, UTXO RPC provider support, hardware wallet integration, and Hydra integration.
+The core SDK covers transaction building, smart contracts (Plutus V1/V2/V3), providers (Blockfrost, Koios, Kupo/Ogmios), CIP-30 wallet integration, Conway governance, and staking. Current priorities include additional coin selection algorithms, UTXO RPC provider support, hardware wallet integration, and Hydra integration.
 
 ## Contributing
 
