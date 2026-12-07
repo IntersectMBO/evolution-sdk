@@ -1,9 +1,8 @@
 import * as Blockfrost from "../../provider/Blockfrost.js"
 import * as Koios from "../../provider/Koios.js"
 import * as Kupmios from "../../provider/Kupmios.js"
-import * as Maestro from "../../provider/Maestro.js"
 import type { Provider } from "../../provider/Provider.js"
-import type { BlockfrostConfig, KoiosConfig, KupmiosConfig, MaestroConfig } from "../Client.js"
+import type { BlockfrostConfig, KoiosConfig, KupmiosConfig } from "../Client.js"
 
 // ── Blockfrost ────────────────────────────────────────────────────────────────
 export const blockfrost = (config: BlockfrostConfig): Provider => Blockfrost.custom(config.baseUrl, config.projectId)
@@ -14,7 +13,3 @@ export const koios = (config: KoiosConfig): Provider => new Koios.Koios(config.b
 // ── Kupmios ───────────────────────────────────────────────────────────────────
 export const kupmios = (config: KupmiosConfig): Provider =>
   new Kupmios.KupmiosProvider(config.kupoUrl, config.ogmiosUrl, config.headers)
-
-// ── Maestro ───────────────────────────────────────────────────────────────────
-export const maestro = (config: MaestroConfig): Provider =>
-  new Maestro.MaestroProvider(config.baseUrl, config.apiKey, config.turboSubmit)

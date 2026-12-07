@@ -106,18 +106,6 @@ export interface KupmiosConfig {
 }
 
 /**
- * Configuration for the Maestro provider.
- *
- * @since 2.1.0
- * @category model
- */
-export interface MaestroConfig {
-  readonly baseUrl: string
-  readonly apiKey: string
-  readonly turboSubmit?: boolean
-}
-
-/**
  * Configuration for the seed phrase wallet.
  *
  * @since 2.1.0
@@ -155,7 +143,6 @@ export interface ClientAssembly {
   readonly withBlockfrost: (config: BlockfrostConfig) => ReadClient
   readonly withKoios: (config: KoiosConfig) => ReadClient
   readonly withKupmios: (config: KupmiosConfig) => ReadClient
-  readonly withMaestro: (config: MaestroConfig) => ReadClient
   readonly withAddress: (address: string, rewardAddress?: string) => AddressClient
   readonly withSeed: (config: SeedWalletConfig) => OfflineSignerClient
   readonly withPrivateKey: (config: PrivateKeyWalletConfig) => OfflineSignerClient
@@ -189,7 +176,6 @@ export type AddressClient = EffectToPromiseAPI<AddressClientEffect> & {
   readonly withBlockfrost: (config: BlockfrostConfig) => ReadOnlyClient
   readonly withKoios: (config: KoiosConfig) => ReadOnlyClient
   readonly withKupmios: (config: KupmiosConfig) => ReadOnlyClient
-  readonly withMaestro: (config: MaestroConfig) => ReadOnlyClient
   readonly effect: AddressClientEffect
 }
 
@@ -204,7 +190,6 @@ export type OfflineSignerClient = EffectToPromiseAPI<OfflineSignerClientEffect> 
   readonly withBlockfrost: (config: BlockfrostConfig) => SigningClient
   readonly withKoios: (config: KoiosConfig) => SigningClient
   readonly withKupmios: (config: KupmiosConfig) => SigningClient
-  readonly withMaestro: (config: MaestroConfig) => SigningClient
   readonly effect: OfflineSignerClientEffect
 }
 

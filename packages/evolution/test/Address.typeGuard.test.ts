@@ -2,7 +2,7 @@
  * Tests for `instanceof Address` type-guard correctness.
  *
  * Provider implementations (BlockfrostEffect, KupmiosEffects, KoiosEffect,
- * MaestroEffect, Wallets) all use `addressOrCredential instanceof Address` to
+ * Wallets) all use `addressOrCredential instanceof Address` to
  * discriminate the `Address | Credential` union at runtime.
  *
  * `Address` uses `Schema.Class` (not `Schema.TaggedClass`) so there is no `_tag`
