@@ -21,7 +21,10 @@ import * as UTxO from "../src/UTxO.js"
 import * as Value from "../src/Value.js"
 
 const data = Data.constr(0n, [Data.int(42n), Data.bytearray("ab"), Data.map([[Data.int(1n), Data.int(2n)]])])
-const rendered = { index: "0", fields: ["42", "ab", [["1", "2"]]] }
+const rendered = {
+  constructor: 0,
+  fields: [{ int: 42 }, { bytes: "ab" }, { map: [{ k: { int: 1 }, v: { int: 2 } }] }]
+}
 
 const addressHex = "60" + "11".repeat(28)
 const address = Address.fromBytes(Bytes.fromHex(addressHex))
@@ -63,20 +66,36 @@ describe("toString on values holding Plutus data", () => {
   })
 
   it("renders a bare integer datum", () => {
-    expect(new InlineDatum.InlineDatum({ data: Data.int(1n) }).toJSON()).toEqual({ _tag: "InlineDatum", data: "1" })
+    expect(new InlineDatum.InlineDatum({ data: Data.int(1n) }).toJSON()).toEqual({
+      _tag: "InlineDatum",
+      data: { int: 1 }
+    })
   })
 })
 
 describe("Data.toJSON", () => {
   it.each([
-    ["an integer", Data.int(1n), "1"],
-    ["a negative integer", Data.int(-5n), "-5"],
-    ["an integer past 2^64", Data.int(2n ** 70n), (2n ** 70n).toString()],
-    ["a byte string", Data.bytearray("ab"), "ab"],
-    ["an empty byte string", Data.bytearray(""), ""],
-    ["a list", Data.list([Data.int(1n), Data.bytearray("ab")]), ["1", "ab"]],
-    ["a map", Data.map([[Data.bytearray("ab"), Data.int(2n)]]), [["ab", "2"]]],
-    ["a constructor", Data.constr(7n, [Data.int(1n)]), { index: "7", fields: ["1"] }]
+    ["an integer", Data.int(1n), { int: 1 }],
+    ["a negative integer", Data.int(-5n), { int: -5 }],
+    ["the largest safe integer", Data.int(2n ** 53n - 1n), { int: 2 ** 53 - 1 }],
+    ["an integer past 2^53", Data.int(2n ** 53n), { int: (2n ** 53n).toString() }],
+    ["a negative integer past 2^53", Data.int(-(2n ** 70n)), { int: (-(2n ** 70n)).toString() }],
+    ["a byte string of digits", Data.bytearray("42"), { bytes: "42" }],
+    ["an empty byte string", Data.bytearray(""), { bytes: "" }],
+    ["an empty list", Data.list([]), { list: [] }],
+    ["an empty map", Data.map([]), { map: [] }],
+    [
+      "a list of pairs",
+      Data.list([Data.list([Data.int(1n), Data.int(2n)])]),
+      { list: [{ list: [{ int: 1 }, { int: 2 }] }] }
+    ],
+    ["a map", Data.map([[Data.bytearray("ab"), Data.int(2n)]]), { map: [{ k: { bytes: "ab" }, v: { int: 2 } }] }],
+    ["a constructor", Data.constr(7n, [Data.int(1n)]), { constructor: 7, fields: [{ int: 1 }] }],
+    [
+      "a constructor index past 2^53",
+      Data.constr(2n ** 64n - 1n, []),
+      { constructor: (2n ** 64n - 1n).toString(), fields: [] }
+    ]
   ])("renders %s", (_, data, expected) => {
     expect(Data.toJSON(data)).toEqual(expected)
   })
