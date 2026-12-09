@@ -4,7 +4,7 @@
  * Schemas mirror https://api.blockchain-applied.com/api_ada/v1/openapi.json.
  * Swagger UI on https://api.blockchain-applied.com/api_ada/v1/docs/
  * BCA is backed by cardano-db-sync, so field naming (block_index, out_sum, valid_contract, ...)
- * follows db-sync conventions rather than Blockfrost/Koios/Maestro's own vocabularies.
+ * follows db-sync conventions rather than Blockfrost/Koios's own vocabularies.
  *
  * HttpUtils hands every JSON number to the schemas as its source text, so integer fields
  * decode with `Schema.BigInt` (from a bare number or a digit string) and decimal fields
