@@ -91,6 +91,17 @@ export interface KoiosConfig {
 }
 
 /**
+ * Configuration for the Blockchain Applied (BCA) provider.
+ *
+ * @since 2.1.0
+ * @category model
+ */
+export interface BlockchainAppliedConfig {
+  readonly baseUrl: string
+  readonly token: string
+}
+
+/**
  * Configuration for the Kupmios provider (Kupo + Ogmios).
  *
  * @since 2.1.0
@@ -143,6 +154,7 @@ export interface ClientAssembly {
   readonly withBlockfrost: (config: BlockfrostConfig) => ReadClient
   readonly withKoios: (config: KoiosConfig) => ReadClient
   readonly withKupmios: (config: KupmiosConfig) => ReadClient
+  readonly withBlockchainApplied: (config: BlockchainAppliedConfig) => ReadClient
   readonly withAddress: (address: string, rewardAddress?: string) => AddressClient
   readonly withSeed: (config: SeedWalletConfig) => OfflineSignerClient
   readonly withPrivateKey: (config: PrivateKeyWalletConfig) => OfflineSignerClient
@@ -176,6 +188,7 @@ export type AddressClient = EffectToPromiseAPI<AddressClientEffect> & {
   readonly withBlockfrost: (config: BlockfrostConfig) => ReadOnlyClient
   readonly withKoios: (config: KoiosConfig) => ReadOnlyClient
   readonly withKupmios: (config: KupmiosConfig) => ReadOnlyClient
+  readonly withBlockchainApplied: (config: BlockchainAppliedConfig) => ReadOnlyClient
   readonly effect: AddressClientEffect
 }
 
@@ -190,6 +203,7 @@ export type OfflineSignerClient = EffectToPromiseAPI<OfflineSignerClientEffect> 
   readonly withBlockfrost: (config: BlockfrostConfig) => SigningClient
   readonly withKoios: (config: KoiosConfig) => SigningClient
   readonly withKupmios: (config: KupmiosConfig) => SigningClient
+  readonly withBlockchainApplied: (config: BlockchainAppliedConfig) => SigningClient
   readonly effect: OfflineSignerClientEffect
 }
 

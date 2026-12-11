@@ -10,6 +10,7 @@
  */
 import { describe, expect, it } from "vitest"
 
+import { BlockchainAppliedProvider } from "../../src/sdk/provider/BlockchainApplied.js"
 import { BlockfrostProvider } from "../../src/sdk/provider/Blockfrost.js"
 import { Koios } from "../../src/sdk/provider/Koios.js"
 import { KupmiosProvider } from "../../src/sdk/provider/Kupmios.js"
@@ -32,6 +33,8 @@ const KOIOS_URL = process.env.KOIOS_PREPROD_URL ?? "https://preprod.koios.rest/a
 const KOIOS_PREVIEW_URL = process.env.KOIOS_PREVIEW_URL ?? "https://preview.koios.rest/api/v1"
 const BLOCKFROST_URL = process.env.BLOCKFROST_PREPROD_URL ?? "https://cardano-preprod.blockfrost.io/api/v0"
 const BLOCKFROST_KEY = process.env.BLOCKFROST_PREPROD_KEY
+const BCA_URL = process.env.BCA_PREPROD_URL ?? "https://staging.blockchain-applied.com/api_preprod/v1"
+const BCA_KEY = process.env.BCA_PREPROD_KEY
 const KUPO_URL = process.env.KUPMIOS_KUPO_URL
 const OGMIOS_URL = process.env.KUPMIOS_OGMIOS_URL
 const KUPMIOS_KUPO_KEY = process.env.KUPMIOS_KUPO_KEY
@@ -61,6 +64,11 @@ describe.skipIf(!process.env.KOIOS_PREVIEW_ENABLED)("Koios (preview)", () => {
 // ── Blockfrost ────────────────────────────────────────────────────────────────
 describe.skipIf(!isConfigured(BLOCKFROST_KEY, "preprodXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"))("Blockfrost", () => {
   registerConformanceTests(() => new BlockfrostProvider(BLOCKFROST_URL, BLOCKFROST_KEY), { supportsCredentialQueries: true })
+})
+
+// ── Blockchain Applied (BCA) ──────────────────────────────────────────────────
+describe.skipIf(!isConfigured(BCA_KEY, "bca_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"))("BlockchainApplied", () => {
+  registerConformanceTests(() => new BlockchainAppliedProvider(BCA_URL, BCA_KEY!), { supportsCredentialQueries: true })
 })
 
 // ── Kupmios (self-hosted or Demeter) ──────────────────────────────────────────
