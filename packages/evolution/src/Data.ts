@@ -1041,6 +1041,39 @@ export const hash = (data: Data): number => {
  */
 export const equals: (a: Data, b: Data) => boolean = Schema.equivalence(DataSchema)
 
+/**
+ * Plutus data as tagged JSON; integers too large for a JSON number are written as strings.
+ *
+ * @since 2.0.0
+ * @category model
+ */
+export type DataJSON =
+  | { readonly constructor: number | string; readonly fields: ReadonlyArray<DataJSON> }
+  | { readonly map: ReadonlyArray<{ readonly k: DataJSON; readonly v: DataJSON }> }
+  | { readonly list: ReadonlyArray<DataJSON> }
+  | { readonly int: number | string }
+  | { readonly bytes: string }
+
+const jsonInteger = (value: bigint): number | string =>
+  value >= -BigInt(Number.MAX_SAFE_INTEGER) && value <= BigInt(Number.MAX_SAFE_INTEGER)
+    ? Number(value)
+    : value.toString()
+
+/**
+ * Plutus data as tagged JSON, so each value renders in its own shape.
+ *
+ * @since 2.0.0
+ * @category conversions
+ */
+export const toJSON = (data: Data): DataJSON =>
+  matchData<DataJSON>(data, {
+    Map: (entries) => ({ map: entries.map(([k, v]) => ({ k: toJSON(k), v: toJSON(v) })) }),
+    List: (items) => ({ list: items.map(toJSON) }),
+    Int: (value) => ({ int: jsonInteger(value) }),
+    Bytes: (bytes) => ({ bytes: Bytes.toHex(bytes) }),
+    Constr: (constr) => ({ constructor: jsonInteger(constr.index), fields: constr.fields.map(toJSON) })
+  })
+
 export const CDDLSchema = CBOR.CBORSchema
 
 /**
