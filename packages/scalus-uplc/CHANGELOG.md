@@ -1,5 +1,12 @@
 # @evolution-sdk/scalus-uplc
 
+## 2.0.24
+
+### Patch Changes
+
+- Updated dependencies [[`7a25bcd`](https://github.com/IntersectMBO/evolution-sdk/commit/7a25bcd26917ccea1e80698ac70f39b7e3c67df7), [`1ab6e0a`](https://github.com/IntersectMBO/evolution-sdk/commit/1ab6e0a30cedcd7e95fa7c4ed9752ada5fe6aa4d), [`36dd2e4`](https://github.com/IntersectMBO/evolution-sdk/commit/36dd2e47e894a48da007c3113b88c5e5e569257c), [`ecde19d`](https://github.com/IntersectMBO/evolution-sdk/commit/ecde19d3943d56f0156d20a96ead5abf2ebebbf3), [`ab8cfd6`](https://github.com/IntersectMBO/evolution-sdk/commit/ab8cfd601a0381af914c86fae60c6148b5ceb61a), [`cd2d9b3`](https://github.com/IntersectMBO/evolution-sdk/commit/cd2d9b377ab93f196d539f1bca41abc985687e5d), [`fcc75bb`](https://github.com/IntersectMBO/evolution-sdk/commit/fcc75bb904ff96f32040188f496cc92b8c568458), [`1d9c06a`](https://github.com/IntersectMBO/evolution-sdk/commit/1d9c06a257779fd54a7f791a50a90c447771301b)]:
+  - @evolution-sdk/evolution@0.9.0
+
 ## 2.0.23
 
 ### Patch Changes
