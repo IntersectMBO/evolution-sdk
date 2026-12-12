@@ -31,7 +31,7 @@ importers:
         version: 0.87.5
       '@effect/vitest':
         specifier: ^0.30.0
-        version: 0.30.0(effect@3.22.2)(vitest@4.1.11(@types/node@26.6.11)(@vitest/coverage-v8@4.1.11)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))
+        version: 0.30.0(effect@4.1.5)(vitest@4.1.11(@types/node@26.6.11)(@vitest/coverage-v8@4.1.11)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))
       '@eslint/compat':
         specifier: ^2.1.0
         version: 2.1.1(eslint@10.16.0(jiti@2.7.0))
@@ -172,8 +172,8 @@ importers:
         specifier: ^2.9.8
         version: 2.11.40
       effect:
-        specifier: ^3.21.1
-        version: 3.22.1
+        specifier: ^4.1.5
+        version: 4.1.5
       postcss:
         specifier: ^8.5.6
         version: 8.5.34
@@ -236,8 +236,8 @@ importers:
         specifier: workspace:*
         version: link:../evolution
       effect:
-        specifier: ^3.21.1
-        version: 3.22.1
+        specifier: ^4.1.5
+        version: 4.1.5
     devDependencies:
       typescript:
         specifier: ^6.0.3
@@ -261,8 +261,8 @@ importers:
         specifier: ^2.0.1
         version: 2.4.0
       effect:
-        specifier: ^3.21.1
-        version: 3.22.1
+        specifier: ^4.1.5
+        version: 4.1.5
     devDependencies:
       '@dcspark/cardano-multiplatform-lib-nodejs':
         specifier: ^6.2.0
@@ -329,8 +329,8 @@ importers:
         specifier: workspace:*
         version: link:../evolution
       effect:
-        specifier: ^3.21.1
-        version: 3.22.1
+        specifier: ^4.1.5
+        version: 4.1.5
       scalus:
         specifier: ^0.17.0
         version: 0.17.0
@@ -3975,11 +3975,8 @@ packages:
   effect@3.21.2:
     resolution: {integrity: sha512-rXd2FGDM8KdjSIrc+mqEELo7ScW7xTVxEf1iInmPSpIde9/nyGuFM710cjTo7/EreGXiUX2MOonPpprbz2XHCg==}
 
-  effect@3.22.1:
-    resolution: {integrity: sha512-TNoXushmPOBAjJlthF5d2QwnX2xBPEtcNJr5XKNKbRLbDvBcOYkXlYDfvGfSA0zriwLFuCll5MDtNMAdZL17PQ==}
-
-  effect@3.22.2:
-    resolution: {integrity: sha512-fm1CQXCs7GTMwpadZxwU5rnAb2bN6mbQpknq/pXBGCzSKkosNYb9k0wsoL0TfB10rSa5xOEZJjo77u/KLXSANg==}
+  effect@4.1.5:
+    resolution: {integrity: sha512-xyR20KhQI0vg2gD8ILUSQRTTESEYJ0JKdP+QD8J37xbwPTqXRxFM/l0+vUVD9fuSvoYruoTqyt33C4FZv1s4TQ==}
 
   electron-to-chromium@1.5.495:
     resolution: {integrity: sha512-dZcmtNbDI5oeT9uP9Z+D7h/H5C1mvBewDTLgZgo9WgyPmqOXSt2cmoCK99evPygUOn9lyXZ4w0Eb8APrkBjqBA==}
@@ -7129,9 +7126,9 @@ snapshots:
       effect: 3.21.2
       uuid: 11.1.1
 
-  '@effect/vitest@0.30.0(effect@3.22.2)(vitest@4.1.11(@types/node@26.6.11)(@vitest/coverage-v8@4.1.11)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))':
+  '@effect/vitest@0.30.0(effect@4.1.5)(vitest@4.1.11(@types/node@26.6.11)(@vitest/coverage-v8@4.1.11)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))':
     dependencies:
-      effect: 3.22.2
+      effect: 4.1.5
       vitest: 4.1.11(@types/node@26.6.11)(@vitest/coverage-v8@4.1.11)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
 
   '@effect/workflow@0.18.0(@effect/experimental@0.60.0(@effect/platform@0.96.1(effect@3.21.2))(effect@3.21.2))(@effect/platform@0.96.1(effect@3.21.2))(@effect/rpc@0.75.0(@effect/platform@0.96.1(effect@3.21.2))(effect@3.21.2))(effect@3.21.2)':
@@ -10222,15 +10219,7 @@ snapshots:
       '@standard-schema/spec': 1.1.0
       fast-check: 3.23.2
 
-  effect@3.22.1:
-    dependencies:
-      '@standard-schema/spec': 1.1.0
-      fast-check: 3.23.2
-
-  effect@3.22.2:
-    dependencies:
-      '@standard-schema/spec': 1.1.0
-      fast-check: 3.23.2
+  effect@4.1.5: {}
 
   electron-to-chromium@1.5.495: {}
 
