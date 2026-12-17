@@ -34,8 +34,8 @@ export class UnitInterval extends Schema.Class<UnitInterval>("UnitInterval")({
   toJSON() {
     return {
       _tag: "UnitInterval",
-      numerator: this.numerator,
-      denominator: this.denominator
+      numerator: this.numerator.toString(),
+      denominator: this.denominator.toString()
     }
   }
 
