@@ -225,6 +225,17 @@ describe("UPLC Module", () => {
     })
   })
 
+  describe("Flat string constants", () => {
+    it("rejects invalid UTF-8 instead of inserting a replacement character", () => {
+      expect(() => UPLC.fromFlatHex("010000490101ff0001")).toThrow(UPLC.UPLCError)
+    })
+
+    it("preserves a leading U+FEFF when round-tripping a string", () => {
+      const flat = "010000490104efbbbf410001"
+      expect(UPLC.toFlatHex(UPLC.fromFlatHex(flat))).toBe(flat)
+    })
+  })
+
   describe("Error Handling", () => {
     it("should throw UPLCError for invalid hex", () => {
       expect(() => UPLC.fromFlatHex("invalid")).toThrow()

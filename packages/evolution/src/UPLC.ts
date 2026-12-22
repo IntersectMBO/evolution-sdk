@@ -819,8 +819,12 @@ const decodeData = (state: DecodeState, dataType: DataType): ConstantValue => {
   }
   if (dataType === "String") {
     const bytes = decodeByteString(state)
-    const result = new TextDecoder().decode(bytes)
-    return result
+    try {
+      // A leading U+FEFF is part of the constant, not a file signature.
+      return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes)
+    } catch (cause) {
+      throw new UPLCError({ message: "Invalid UTF-8 in string constant", cause })
+    }
   }
   if (dataType === "Unit") {
     return null
