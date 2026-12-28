@@ -194,7 +194,7 @@ importers:
         version: 0.2.22(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.4.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       '@cardano-foundation/cardano-connect-with-wallet-core':
         specifier: ^0.2.5
-        version: 0.2.12
+        version: 0.2.13
       '@evolution-sdk/evolution':
         specifier: workspace:*
         version: link:../../packages/evolution
@@ -332,8 +332,8 @@ importers:
         specifier: ^3.21.1
         version: 3.22.1
       scalus:
-        specifier: ^0.17.0
-        version: 0.17.0
+        specifier: ^1.5.0
+        version: 1.5.0
     devDependencies:
       typescript:
         specifier: ^6.0.3
@@ -475,8 +475,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@cardano-foundation/cardano-connect-with-wallet-core@0.2.12':
-    resolution: {integrity: sha512-88667s/UPaQOu8mRetPZrjpE5ZDEgTsQAuWInH9iIg1Ijee+4Tc/ubXRd3Frqr3Y21PEGHXJW5OAfLxYgNDtQg==}
+  '@cardano-foundation/cardano-connect-with-wallet-core@0.2.13':
+    resolution: {integrity: sha512-whiR9dNr8FQDMkB3GkBsCR0Kn4rrxeEfJY0c8FP90TH28sQtduV6l9I+A05Vqbizav/gYLhWAJQQe6xUcIHTrw==}
 
   '@cardano-foundation/cardano-connect-with-wallet@0.2.22':
     resolution: {integrity: sha512-QMW8N86iVeQcBIocTbhxKvZzuPGszAQKfytM3RkfThvlOjsO7mP9Gn6gglZov0BGjc5i7GWidbNQ4K6cnkqrug==}
@@ -3307,8 +3307,8 @@ packages:
     resolution: {integrity: sha512-LHE+8BuR7RYGDKvnrmcuSq3tDcKv9OFEXQt/HpbZhY7V6h0zlUXutnAD82GiFx9rdieCMjkvtcsPqBwgUl1Iiw==}
     engines: {node: '>= 0.4'}
 
-  array-includes@3.2.0:
-    resolution: {integrity: sha512-VXY5eFRarnXcYxwBjJzPmEhH55+rmP79/+ueDhi0F+TuqfHCItagIHqxeUZrmgrOPa31QTh9H85DjX3FfJ0FTg==}
+  array-includes@3.2.1:
+    resolution: {integrity: sha512-3/zQwkimM59S0dY6QQ+OUw+vrmarJifYz7gSXHY831R7WyWF7rJ4xvzuEL7cj2KEczv4vCtFQNZeThPDmAo02w==}
     engines: {node: '>= 0.4'}
 
   array.prototype.findlastindex@1.2.6:
@@ -3488,8 +3488,8 @@ packages:
     resolution: {integrity: sha512-JPypkxsB10s9QOWwa6zwPzqE1Md3vqpPc+cai4sAecuCsRyAtAl/pMyhPlMbT/xtPnm2dznJZYRLui57qiRhaQ==}
     engines: {node: '>=16'}
 
-  cborg@5.1.1:
-    resolution: {integrity: sha512-BDbSRIp6XrQXkTc7g+DN0RB9RrDPTUfals2ecWUlt3juPLjbAvy/V72mJcXY0Ehu0Dq/3WpNCOCT68HUTbW+lw==}
+  cborg@5.1.11:
+    resolution: {integrity: sha512-oc6Pzg/gkTobxHZNgMmny+G99dOeBMbAmnGHcZWMKtolxZBIVwfi0Pj0khxEtNU8HMFdbT5sK0HmtgecDUPP0A==}
     hasBin: true
 
   ccount@2.0.1:
@@ -4769,12 +4769,12 @@ packages:
     resolution: {integrity: sha512-evOr8xfXKxE6qSR0hSXL2r3sd7ALj8+7jQEUvPYcm5sgZFdJ+AYzT6yNmJenvIYQBgIGwfwz08sL8zoL7yq2BA==}
     engines: {node: '>= 0.4'}
 
-  is-core-module@2.18.0:
-    resolution: {integrity: sha512-qyax9fgaKOEC4qK8WZn7Q4IcoZC9RC1O1fFxRcRTq/oMMkWT/uXpqpXa12kzWR409zAt1drYN9N9BO26UmBCmw==}
+  is-core-module@2.19.0:
+    resolution: {integrity: sha512-9RFA8t3DI4yJRmG7MC+rbUmT7pRwW+YdIUdHqSmXgsjNdFNRqqWmlZm8iVxqL6SvuGXFK+MUhGZVPa68KUbZHw==}
     engines: {node: '>= 0.4'}
 
-  is-data-view@1.0.2:
-    resolution: {integrity: sha512-RKtWF8pGmS87i2D6gqQu/l7EYRlVdfzemCJN/P3UOs//x1QE7mfhvzHIApBTRf7axvT6DMGwSwBXYCT0nfB9xw==}
+  is-data-view@1.0.3:
+    resolution: {integrity: sha512-S6GyzbMh57fT6hRt6C6E9mRQFkt5GFoXjHNb1ZjP07qkaj4QqFuvPtsMDLOy94KcbqlH44x7ikUEOXuRn+c3lQ==}
     engines: {node: '>= 0.4'}
 
   is-date-object@1.1.0:
@@ -5990,8 +5990,9 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  scalus@0.17.0:
-    resolution: {integrity: sha512-74mD4wL1vw4GVh2ECemQhoB3q5Smwj5S8W7OG1j7OWuLkwJ0Mvz4LFhZPA9rZjpNvanZoKiDqc3S/qGD65uRYg==}
+  scalus@1.5.0:
+    resolution: {integrity: sha512-pL2nHSpRXp95jCs8vRiWrYdjgEdF+NmQAHmQ6bC2Tus/odLa59oZx1OBTGEqndZl53i0CK9XYvjKdUfxZVkwiQ==}
+    engines: {node: '>=18'}
 
   scheduler@0.28.0:
     resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
@@ -6859,15 +6860,15 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@cardano-foundation/cardano-connect-with-wallet-core@0.2.12':
+  '@cardano-foundation/cardano-connect-with-wallet-core@0.2.13':
     dependencies:
       bech32: 2.0.0
       buffer: 6.0.3
-      cborg: 5.1.1
+      cborg: 5.1.11
 
   '@cardano-foundation/cardano-connect-with-wallet@0.2.22(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.4.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
-      '@cardano-foundation/cardano-connect-with-wallet-core': 0.2.12
+      '@cardano-foundation/cardano-connect-with-wallet-core': 0.2.13
       '@fabianbormann/cardano-peer-connect': 1.2.19
       '@radix-ui/react-dialog': 1.1.15(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-dropdown-menu': 2.1.16(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -9462,7 +9463,7 @@ snapshots:
       is-array-buffer: 3.0.5
     optional: true
 
-  array-includes@3.2.0:
+  array-includes@3.2.1:
     dependencies:
       call-bind: 1.0.9
       call-bound: 1.0.4
@@ -9686,7 +9687,7 @@ snapshots:
     dependencies:
       nofilter: 3.1.0
 
-  cborg@5.1.1: {}
+  cborg@5.1.11: {}
 
   ccount@2.0.1: {}
 
@@ -10035,21 +10036,21 @@ snapshots:
     dependencies:
       call-bound: 1.0.4
       es-errors: 1.3.0
-      is-data-view: 1.0.2
+      is-data-view: 1.0.3
     optional: true
 
   data-view-byte-length@1.0.2:
     dependencies:
       call-bound: 1.0.4
       es-errors: 1.3.0
-      is-data-view: 1.0.2
+      is-data-view: 1.0.3
     optional: true
 
   data-view-byte-offset@1.0.1:
     dependencies:
       call-bound: 1.0.4
       es-errors: 1.3.0
-      is-data-view: 1.0.2
+      is-data-view: 1.0.3
     optional: true
 
   dataloader@2.2.3: {}
@@ -10287,7 +10288,7 @@ snapshots:
       internal-slot: 1.1.0
       is-array-buffer: 3.0.5
       is-callable: 1.2.7
-      is-data-view: 1.0.2
+      is-data-view: 1.0.3
       is-negative-zero: 2.0.3
       is-regex: 1.2.1
       is-set: 2.0.3
@@ -10430,7 +10431,7 @@ snapshots:
   eslint-import-resolver-node@0.3.10:
     dependencies:
       debug: 3.2.7
-      is-core-module: 2.18.0
+      is-core-module: 2.19.0
       resolve: 2.0.0-next.7
     transitivePeerDependencies:
       - supports-color
@@ -10487,7 +10488,7 @@ snapshots:
   eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.74.0(eslint@10.16.0(jiti@2.7.0))(typescript@6.0.3))(eslint-import-resolver-typescript@4.4.5)(eslint@10.16.0(jiti@2.7.0)):
     dependencies:
       '@rtsao/scc': 1.1.0
-      array-includes: 3.2.0
+      array-includes: 3.2.1
       array.prototype.findlastindex: 1.2.6
       array.prototype.flat: 1.3.3
       array.prototype.flatmap: 1.3.3
@@ -10497,7 +10498,7 @@ snapshots:
       eslint-import-resolver-node: 0.3.10
       eslint-module-utils: 2.14.0(@typescript-eslint/parser@8.74.0(eslint@10.16.0(jiti@2.7.0))(typescript@6.0.3))(eslint-import-resolver-node@0.3.10)(eslint-import-resolver-typescript@4.4.5(eslint-plugin-import-x@4.18.1(@typescript-eslint/utils@8.74.0(eslint@10.16.0(jiti@2.7.0))(typescript@6.0.3))(eslint-import-resolver-node@0.3.10)(eslint@10.16.0(jiti@2.7.0)))(eslint-plugin-import@2.32.0)(eslint@10.16.0(jiti@2.7.0)))(eslint@10.16.0(jiti@2.7.0))
       hasown: 2.0.4
-      is-core-module: 2.18.0
+      is-core-module: 2.19.0
       is-glob: 4.0.3
       minimatch: 3.1.5
       object.fromentries: 2.0.8
@@ -11235,12 +11236,12 @@ snapshots:
     dependencies:
       hasown: 2.0.3
 
-  is-core-module@2.18.0:
+  is-core-module@2.19.0:
     dependencies:
       hasown: 2.0.4
     optional: true
 
-  is-data-view@1.0.2:
+  is-data-view@1.0.3:
     dependencies:
       call-bound: 1.0.4
       get-intrinsic: 1.3.0
@@ -12761,7 +12762,7 @@ snapshots:
   resolve@2.0.0-next.7:
     dependencies:
       es-errors: 1.3.0
-      is-core-module: 2.18.0
+      is-core-module: 2.19.0
       node-exports-info: 1.6.2
       object-keys: 1.1.1
       path-parse: 1.0.7
@@ -12844,7 +12845,7 @@ snapshots:
       commander: 12.1.0
       enhanced-resolve: 5.27.0
 
-  scalus@0.17.0: {}
+  scalus@1.5.0: {}
 
   scheduler@0.28.0: {}
 
