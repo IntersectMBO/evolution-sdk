@@ -16,7 +16,7 @@ export class ProtocolVersion extends Schema.TaggedClass<ProtocolVersion>()("Prot
   minor: Numeric.Uint32Schema
 }) {
   toJSON() {
-    return { _tag: "ProtocolVersion" as const, major: this.major, minor: this.minor }
+    return { _tag: "ProtocolVersion" as const, major: this.major.toString(), minor: this.minor.toString() }
   }
 
   toString(): string {

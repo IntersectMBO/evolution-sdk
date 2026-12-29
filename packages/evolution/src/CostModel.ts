@@ -41,7 +41,7 @@ export class CostModel extends Schema.Class<CostModel>("CostModel")({
   toJSON() {
     return {
       _tag: "CostModel",
-      costs: this.costs
+      costs: this.costs.map(String)
     }
   }
 

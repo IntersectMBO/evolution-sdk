@@ -39,6 +39,10 @@ export class ExUnits extends Schema.Class<ExUnits>("ExUnits")({
   mem: Numeric.Uint64Schema,
   steps: Numeric.Uint64Schema
 }) {
+  toJSON() {
+    return { mem: this.mem.toString(), steps: this.steps.toString() }
+  }
+
   [Equal.symbol](that: unknown): boolean {
     return that instanceof ExUnits && this.mem === that.mem && this.steps === that.steps
   }
@@ -175,35 +179,35 @@ export class ProtocolParamUpdate extends Schema.TaggedClass<ProtocolParamUpdate>
   toJSON() {
     return {
       _tag: this._tag,
-      minfeeA: this.minfeeA,
-      minfeeB: this.minfeeB,
-      maxBlockBodySize: this.maxBlockBodySize,
-      maxTxSize: this.maxTxSize,
-      maxBlockHeaderSize: this.maxBlockHeaderSize,
-      keyDeposit: this.keyDeposit,
-      poolDeposit: this.poolDeposit,
-      maxEpoch: this.maxEpoch,
-      nOpt: this.nOpt,
+      minfeeA: this.minfeeA?.toString(),
+      minfeeB: this.minfeeB?.toString(),
+      maxBlockBodySize: this.maxBlockBodySize?.toString(),
+      maxTxSize: this.maxTxSize?.toString(),
+      maxBlockHeaderSize: this.maxBlockHeaderSize?.toString(),
+      keyDeposit: this.keyDeposit?.toString(),
+      poolDeposit: this.poolDeposit?.toString(),
+      maxEpoch: this.maxEpoch?.toString(),
+      nOpt: this.nOpt?.toString(),
       poolPledgeInfluence: this.poolPledgeInfluence,
       expansionRate: this.expansionRate,
       treasuryGrowthRate: this.treasuryGrowthRate,
-      minPoolCost: this.minPoolCost,
-      adaPerUtxoByte: this.adaPerUtxoByte,
+      minPoolCost: this.minPoolCost?.toString(),
+      adaPerUtxoByte: this.adaPerUtxoByte?.toString(),
       costModels: this.costModels,
       exUnitPrices: this.exUnitPrices,
       maxTxExUnits: this.maxTxExUnits,
       maxBlockExUnits: this.maxBlockExUnits,
-      maxValueSize: this.maxValueSize,
-      collateralPercentage: this.collateralPercentage,
-      maxCollateralInputs: this.maxCollateralInputs,
+      maxValueSize: this.maxValueSize?.toString(),
+      collateralPercentage: this.collateralPercentage?.toString(),
+      maxCollateralInputs: this.maxCollateralInputs?.toString(),
       poolVotingThresholds: this.poolVotingThresholds,
       drepVotingThresholds: this.drepVotingThresholds,
-      minCommitteeSize: this.minCommitteeSize,
-      committeeTermLimit: this.committeeTermLimit,
-      governanceActionValidity: this.governanceActionValidity,
-      governanceActionDeposit: this.governanceActionDeposit,
-      drepDeposit: this.drepDeposit,
-      drepInactivityPeriod: this.drepInactivityPeriod,
+      minCommitteeSize: this.minCommitteeSize?.toString(),
+      committeeTermLimit: this.committeeTermLimit?.toString(),
+      governanceActionValidity: this.governanceActionValidity?.toString(),
+      governanceActionDeposit: this.governanceActionDeposit?.toString(),
+      drepDeposit: this.drepDeposit?.toString(),
+      drepInactivityPeriod: this.drepInactivityPeriod?.toString(),
       minfeeRefScriptCoinsPerByte: this.minfeeRefScriptCoinsPerByte
     }
   }

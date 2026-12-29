@@ -98,7 +98,7 @@ export class GovActionId extends Schema.TaggedClass<GovActionId>()("GovActionId"
     return {
       _tag: this._tag,
       transactionId: this.transactionId,
-      govActionIndex: this.govActionIndex
+      govActionIndex: this.govActionIndex.toString()
     }
   }
 

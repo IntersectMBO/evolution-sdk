@@ -24,8 +24,8 @@ export class NonnegativeInterval extends Schema.Class<NonnegativeInterval>("Nonn
   toJSON() {
     return {
       _tag: "NonnegativeInterval",
-      numerator: this.numerator,
-      denominator: this.denominator
+      numerator: this.numerator.toString(),
+      denominator: this.denominator.toString()
     }
   }
 
