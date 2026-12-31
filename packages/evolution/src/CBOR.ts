@@ -469,7 +469,8 @@ const DEFAULT_OPTIONS: CodecOptions = {
 
 // Shared text codec singletons to avoid per-call allocations in hot paths
 const TEXT_ENCODER = new TextEncoder()
-const TEXT_DECODER = new TextDecoder("utf-8", { fatal: true })
+// ignoreBOM keeps a leading U+FEFF in the text, so it re-encodes to the same bytes
+const TEXT_DECODER = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true })
 
 // Shared float encoding buffers to reduce allocations in hot paths
 const FLOAT32_BUF = new ArrayBuffer(4)
